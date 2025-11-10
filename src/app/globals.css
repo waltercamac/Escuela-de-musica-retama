@@ -1,0 +1,245 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+
+@theme inline {
+  --animate-cell-ripple: cell-ripple var(--duration, 200ms) ease-out none 1
+  var(--delay, 0ms);
+ 
+  @keyframes cell-ripple {
+    0% {
+      opacity: 0.4;
+    }
+    50% {
+      opacity: 0.8;
+    }
+    100% {
+      opacity: 0.4;
+    }
+  }
+}
+
+
+
+body {
+  background-color: var(--background);
+
+  /* Geometric grid pattern con acento verde musgo */
+  background-image:
+    linear-gradient(90deg, color-mix(in srgb, var(--primary) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--primary) 3%, transparent) 1px, transparent 1px),
+
+    /* Formas orgánicas con verde musgo y amarillo juvenil */
+    radial-gradient(ellipse 600px 400px at 20% 30%, color-mix(in srgb, var(--primary) 6%, transparent) 0%, transparent 50%),
+    radial-gradient(ellipse 500px 350px at 80% 70%, color-mix(in srgb, var(--secondary) 5%, transparent) 0%, transparent 50%),
+
+    /* Textura artística con ruido sobre fondo institucional */
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='5' result='noise' seed='3'/%3E%3C/filter%3E%3Crect width='400' height='400' fill='none' filter='url(%23noiseFilter)' opacity='0.015'/%3E%3C/svg%3E");
+
+  background-size: 60px 60px, 60px 60px, 100% 100%, 100% 100%, 400px 400px;
+  background-attachment: fixed;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background:
+    radial-gradient(circle 400px at 50% 0%, color-mix(in srgb, var(--primary) 0%, transparent) 0%, transparent 100%),
+    radial-gradient(ellipse 700px 500px at 50% 50%, color-mix(in srgb, var(--destructive) 0%, transparent) 0%, transparent 100%);
+
+  pointer-events: none;
+  z-index: 0;
+  transition: background 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body.scrolled::before {
+  background:
+    /* Banda diagonal verde musgo difusa */
+    linear-gradient(135deg, color-mix(in srgb, var(--primary) 15%, transparent) 0%, transparent 60%),
+
+    /* Halo cálido desde el centro */
+    radial-gradient(ellipse 1000px 400px at 50% 60%, color-mix(in srgb, var(--destructive) 8%, transparent) 0%, transparent 70%),
+
+    /* Banda diagonal amarilla */
+    linear-gradient(315deg, color-mix(in srgb, var(--secondary) 6%, transparent) 0%, transparent 60%);
+}
+
+body.scrolled::before {
+  animation: retamaFade 1.2s ease-out forwards;
+}
+
+@keyframes retamaFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+main {
+  position: relative;
+  z-index: 10;
+}
+
+.clip-retama-shape,
+.clip-retama {
+  clip-path: polygon(
+    74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%,
+    60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%,
+    17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%
+  );
+}
+
+
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* 🎨 Base institucional clara */
+  --background: oklch(0.98 0.01 90); /* beige mate */
+  --foreground: oklch(0.18 0.04 265); /* gris profundo */
+
+  /* 🧱 Componentes base */
+  --card: oklch(0.98 0.01 90); /* beige claro */
+  --card-foreground: oklch(0.18 0.04 265);
+  --popover: oklch(0.94 0.01 90);
+  --popover-foreground: oklch(0.18 0.04 265);
+
+  /* 🟢 Verde musgo institucional */
+  --primary: oklch(0.32 0.06 145); /* verde musgo */
+  --primary-foreground: oklch(0.98 0.01 90); /* texto claro sobre verde */
+
+  /* 🟡 Amarillo juvenil */
+  --secondary: oklch(0.85 0.18 90); /* amarillo cálido */
+  --secondary-foreground: oklch(0.18 0.04 265); /* gris profundo */
+
+  /* 🟢 Acento institucional */
+  --accent: oklch(0.32 0.06 145);
+  --accent-foreground: oklch(0.98 0.01 90);
+
+  /* 🔴 Naranja emocional */
+  --destructive: #FB6542;
+  --destructive-foreground: oklch(0.98 0.01 90);
+
+  /* ⚙️ Tonos neutros y soporte */
+  --muted: oklch(0.45 0.03 265); /* gris medio */
+  --muted-foreground: oklch(0.65 0.02 265);
+  --border: oklch(0.75 0.01 265);
+  --input: oklch(0.85 0.01 265);
+  --ring: oklch(0.32 0.06 145); /* verde musgo */
+
+  /* 📊 Gráficos */
+  --chart-1: oklch(0.32 0.06 145);
+  --chart-2: oklch(0.85 0.18 90);
+  --chart-3: oklch(0.65 0.22 30);
+  --chart-4: oklch(0.98 0.01 90);
+  --chart-5: oklch(0.18 0.04 265);
+
+  /* 🧭 Sidebar */
+  --sidebar: oklch(0.18 0.04 265);
+  --sidebar-foreground: oklch(0.98 0.01 90);
+  --sidebar-primary: oklch(0.32 0.06 145);
+  --sidebar-primary-foreground: oklch(0.98 0.01 90);
+  --sidebar-accent: oklch(0.85 0.18 90);
+  --sidebar-accent-foreground: oklch(0.18 0.04 265);
+  --sidebar-border: oklch(0.75 0.01 265);
+  --sidebar-ring: oklch(0.32 0.06 145);
+}
+
+.dark {
+  /* 🌙 Base institucional oscura */
+  --background: oklch(0.18 0.04 265);
+  --foreground: oklch(0.98 0.01 90);
+
+  --card: oklch(0.25 0.04 265);
+  --card-foreground: oklch(0.98 0.01 90);
+  --popover: oklch(0.25 0.04 265);
+  --popover-foreground: oklch(0.98 0.01 90);
+
+  --primary: oklch(0.75 0.01 265);
+  --primary-foreground: oklch(0.25 0.04 265);
+
+  --secondary: oklch(0.45 0.03 265);
+  --secondary-foreground: oklch(0.98 0.01 90);
+
+  --accent: oklch(0.45 0.03 265);
+  --accent-foreground: oklch(0.98 0.01 90);
+
+  --destructive: oklch(0.65 0.22 30);
+  --destructive-foreground: oklch(0.98 0.01 90);
+
+  --muted: oklch(0.45 0.03 265);
+  --muted-foreground: oklch(0.75 0.01 265);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.32 0.06 145);
+
+  --chart-1: oklch(0.32 0.06 145);
+  --chart-2: oklch(0.85 0.18 90);
+  --chart-3: oklch(0.65 0.22 30);
+  --chart-4: oklch(0.98 0.01 90);
+  --chart-5: oklch(0.18 0.04 265);
+
+  --sidebar: oklch(0.25 0.04 265);
+  --sidebar-foreground: oklch(0.98 0.01 90);
+  --sidebar-primary: oklch(0.32 0.06 145);
+  --sidebar-primary-foreground: oklch(0.98 0.01 90);
+  --sidebar-accent: oklch(0.85 0.18 90);
+  --sidebar-accent-foreground: oklch(0.18 0.04 265);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.32 0.06 145);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
